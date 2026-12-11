@@ -192,7 +192,7 @@ const gravar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
 let projetos = [];
 let vista = ler("vista", "kanban");
-let feitosAbertos = ler("feitosAbertos", "0") === "1";
+let feitosAbertos = ler("concluidosAbertos", "1") === "1";
 let ordem = { campo: "estado", asc: true };
 
 const $ = s => document.querySelector(s);
@@ -370,8 +370,8 @@ function preencherTags() {
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { vista = b.dataset.view; gravar("vista", vista); render(); }));
 ["#q", "#f-tag", "#f-prio"].forEach(s => $(s).addEventListener("input", render));
 $("#out").addEventListener("click", e => {
-  if (e.target.closest("[data-abrir]")) { feitosAbertos = true; gravar("feitosAbertos", "1"); render(); return; }
-  if (e.target.closest("[data-fechar]")) { feitosAbertos = false; gravar("feitosAbertos", "0"); render(); return; }
+  if (e.target.closest("[data-abrir]")) { feitosAbertos = true; gravar("concluidosAbertos", "1"); render(); return; }
+  if (e.target.closest("[data-fechar]")) { feitosAbertos = false; gravar("concluidosAbertos", "0"); render(); return; }
   const th = e.target.closest("th[data-campo]");
   if (!th) return;
   const c = th.dataset.campo;
