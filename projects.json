@@ -66,7 +66,7 @@
   {
     "nome": "Plano de mesas 3D",
     "estado": "em-curso",
-    "prioridade": "media",
+    "prioridade": "alta",
     "descricao": "Salão 3D com o plano de mesas para os convidados e para as TVs no dia",
     "proximoPasso": "Pôr a lista final de convidados",
     "tags": [
