@@ -1,5 +1,15 @@
 [
   {
+    "nome": "SiteFutsal",
+    "estado": "em-curso",
+    "descricao": "Site de futsal",
+    "tags": [
+      "futebol",
+      "web"
+    ],
+    "atualizado": "2026-12-11"
+  },
+  {
     "nome": "AutoClose (AutoFecho)",
     "estado": "concluido",
     "prioridade": "alta",
