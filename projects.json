@@ -2,11 +2,13 @@
   {
     "nome": "SiteFutsal",
     "estado": "em-curso",
+    "prioridade": "media",
     "descricao": "Site de futsal",
     "tags": [
       "futebol",
       "web"
     ],
+    "link": "https://chibs123.github.io/arc-futsal/",
     "atualizado": "2026-12-11"
   },
   {
