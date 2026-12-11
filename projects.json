@@ -1,68 +1,42 @@
 [
   {
     "nome": "AutoClose (AutoFecho)",
-    "estado": "em-curso",
+    "estado": "concluido",
     "prioridade": "alta",
     "descricao": "Serviço WinForms que expira marcações, faz o fecho diário e refatura faturas em falta",
-    "proximoPasso": "Enviar o e-mail da fatura no fecho diário, depois de verificar as faturas em falta",
     "tags": [
       "trabalho",
       "VGR",
       "C#"
     ],
-    "atualizado": "2026-12-10"
-  },
-  {
-    "nome": "Faturação Zonesoft",
-    "estado": "em-curso",
-    "prioridade": "alta",
-    "descricao": "Nova faturação do WebAppVGR pela API Zonesoft v3, com credenciais por local",
-    "proximoPasso": "Perceber porque só saem faturas de alguns locais (teste Rossio/Sede)",
-    "tags": [
-      "trabalho",
-      "VGR",
-      "API"
-    ],
-    "atualizado": "2026-12-10"
+    "atualizado": "2026-12-11",
+    "progresso": 100
   },
   {
     "nome": "AutoFatura",
-    "estado": "em-curso",
+    "estado": "concluido",
     "prioridade": "alta",
     "descricao": "App mensal que emite a fatura de custos por local e slot",
-    "proximoPasso": "Ligar a lógica de faturar ao endpoint faturacaocustos/Faturar",
     "tags": [
       "trabalho",
       "VGR",
       "C#"
     ],
-    "atualizado": "2026-12-03"
+    "atualizado": "2026-12-11",
+    "progresso": 100
   },
   {
     "nome": "AutoCheckIn",
-    "estado": "em-curso",
+    "estado": "concluido",
     "prioridade": "media",
     "descricao": "Motor que faz o check-in automático das marcações por slot",
-    "proximoPasso": "Configuração de vários locais e slots numa tabela",
     "tags": [
       "trabalho",
       "VGR",
       "C#"
     ],
-    "atualizado": "2026-11-25"
-  },
-  {
-    "nome": "API central por local",
-    "estado": "em-curso",
-    "prioridade": "media",
-    "descricao": "API central que reencaminha pedidos para a instância de cada local de serviço",
-    "proximoPasso": "Decidir a divisão final entre BD geral e BDs locais",
-    "tags": [
-      "trabalho",
-      "VGR",
-      "API"
-    ],
-    "atualizado": "2026-11-25"
+    "atualizado": "2026-12-11",
+    "progresso": 100
   },
   {
     "nome": "Site da igreja IEBCR II",
@@ -91,7 +65,7 @@
   },
   {
     "nome": "Plano de mesas 3D",
-    "estado": "pausa",
+    "estado": "em-curso",
     "prioridade": "media",
     "descricao": "Salão 3D com o plano de mesas para os convidados e para as TVs no dia",
     "proximoPasso": "Pôr a lista final de convidados",
@@ -99,7 +73,7 @@
       "casamento",
       "3D"
     ],
-    "atualizado": "2026-10-28"
+    "atualizado": "2026-12-11"
   },
   {
     "nome": "WorshipProjectionApp",
@@ -141,15 +115,15 @@
   },
   {
     "nome": "Balneário 3D",
-    "estado": "em-curso",
+    "estado": "concluido",
     "prioridade": "baixa",
     "descricao": "Balneário 3D com as camisolas da equipa IEBCR II",
-    "proximoPasso": "Gerar a intro automaticamente a partir do AutoZoom",
     "tags": [
       "futebol",
       "3D"
     ],
-    "atualizado": "2026-11-30"
+    "atualizado": "2026-12-11",
+    "progresso": 100
   },
   {
     "nome": "EasyWorshipParaWord",
@@ -175,17 +149,6 @@
       "web"
     ],
     "atualizado": "2026-10-09"
-  },
-  {
-    "nome": "Avisos de picagem de ponto",
-    "estado": "ideia",
-    "prioridade": "baixa",
-    "descricao": "Lê as picagens do ZSGest e da Factorial e avisa almoço, regresso e saída",
-    "proximoPasso": "Encontrar forma de ler a Factorial sem o bloqueio do Cloudflare",
-    "tags": [
-      "pessoal"
-    ],
-    "atualizado": "2026-11-25"
   },
   {
     "nome": "Painel de projetos",
