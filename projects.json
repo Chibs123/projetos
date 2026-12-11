@@ -103,7 +103,7 @@
   {
     "nome": "AutoZoom futsal",
     "estado": "em-curso",
-    "prioridade": "media",
+    "prioridade": "baixa",
     "descricao": "Gera o vídeo do jogo com placar, golos, repetições, intro e fecho",
     "proximoPasso": "Pôr os elementos visuais no estilo do Balneário 3D",
     "tags": [
@@ -111,7 +111,7 @@
       "Python",
       "vídeo"
     ],
-    "atualizado": "2026-12-07"
+    "atualizado": "2026-12-11"
   },
   {
     "nome": "Balneário 3D",
