@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Os meus projetos</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --faint: #9a9a94;
+    --border: rgba(0,0,0,.09); --border-strong: rgba(0,0,0,.18); --hover: rgba(0,0,0,.04);
+    --ideia-bg: #eeedfe; --ideia-fg: #3c3489;
+    --curso-bg: #e1f5ee; --curso-fg: #085041; --curso-bar: #1d9e75;
+    --pausa-bg: #faeeda; --pausa-fg: #633806; --pausa-bar: #ba7517;
+    --feito-bg: #efefef; --feito-fg: #444444; --feito-bar: #878787;
+    --alta: #a32d2d; --media: #854f0b; --baixa: #5e5e5e;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --surface: #1f1f1e; --text: #ececea; --muted: #a3a39e; --faint: #75756f;
+      --border: rgba(255,255,255,.08); --border-strong: rgba(255,255,255,.18); --hover: rgba(255,255,255,.05);
+      --ideia-bg: #26215c; --ideia-fg: #cecbf6;
+      --curso-bg: #04342c; --curso-fg: #9fe1cb; --curso-bar: #5dcaa5;
+      --pausa-bg: #412402; --pausa-fg: #fac775; --pausa-bar: #ef9f27;
+      --feito-bg: #2c2c2c; --feito-fg: #d1d1d1; --feito-bar: #878787;
+      --alta: #f09595; --media: #fac775; --baixa: #b3b3b3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0; }
+  .sub { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
+  .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .seg button.on { background: var(--text); color: var(--bg); }
+  input, select { font: inherit; font-size: 14px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 10px; }
+  input[type=search] { min-width: 220px; flex: 1; max-width: 320px; }
+  .spacer { flex: 1; }
+  .count { color: var(--faint); font-size: 13px; }
+
+  /* Kanban */
+  .board { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+  .col { background: var(--hover); border-radius: 12px; padding: 12px; min-height: 120px; }
+  .col h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 0 0 10px; display: flex; gap: 8px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 10px; }
+  .card h3 { font-size: 15px; font-weight: 600; margin: 0; display: flex; justify-content: space-between; gap: 8px; }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  .card p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .next { color: var(--text) !important; }
+  .next::before { content: "→ "; color: var(--faint); }
+  .bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 10px; }
+  .bar i { display: block; height: 4px; border-radius: 2px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--faint); }
+  .tag { font-size: 12px; background: var(--hover); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
+  .prio { font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .empty-col { color: var(--faint); font-size: 13px; text-align: center; padding: 16px 0; }
+
+  /* Lista */
+  .tablewrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
+  th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap; }
+  th:hover { color: var(--text); }
+  th .arrow { color: var(--faint); margin-left: 4px; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--hover); }
+  td a { color: inherit; }
+  .pill { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .mini { width: 70px; display: inline-block; vertical-align: middle; margin: 0 6px 0 0; }
+  .mini.bar { margin-top: 0; }
+
+  .s-ideia { background: var(--ideia-bg); color: var(--ideia-fg); }
+  .s-em-curso { background: var(--curso-bg); color: var(--curso-fg); }
+  .s-pausa { background: var(--pausa-bg); color: var(--pausa-fg); }
+  .s-concluido { background: var(--feito-bg); color: var(--feito-fg); }
+
+  .empty { background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 12px; padding: 32px; text-align: center; }
+  .empty h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+  .empty p { color: var(--muted); margin: 0 0 16px; }
+  .empty pre { text-align: left; display: inline-block; background: var(--hover); border-radius: 8px; padding: 14px 18px; font-size: 13px; margin: 0; max-width: 100%; overflow-x: auto; }
+  .error { color: var(--alta); }
+  footer { margin-top: 28px; color: var(--faint); font-size: 12px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Os meus projetos</h1>
+      <p class="sub" id="resumo">A carregar…</p>
+    </div>
+    <div class="seg" role="group" aria-label="Vista">
+      <button id="v-kanban" data-view="kanban">Kanban</button>
+      <button id="v-lista" data-view="lista">Lista</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Pesquisar projetos" aria-label="Pesquisar">
+    <select id="f-tag" aria-label="Filtrar por tag"><option value="">Todas as tags</option></select>
+    <select id="f-prio" aria-label="Filtrar por prioridade">
+      <option value="">Todas as prioridades</option>
+      <option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option>
+    </select>
+    <span class="spacer"></span>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main id="out"></main>
+  <footer>Os dados vêm de <a href="projects.json">projects.json</a>. Edita esse ficheiro no GitHub para atualizar.</footer>
+</div>
+
+<script>
+const ESTADOS = [
+  { id: "ideia",     nome: "Ideia",     cor: "var(--ideia-fg)" },
+  { id: "em-curso",  nome: "Em curso",  cor: "var(--curso-bar)" },
+  { id: "pausa",     nome: "Em pausa",  cor: "var(--pausa-bar)" },
+  { id: "concluido", nome: "Concluído", cor: "var(--feito-bar)" },
+];
+const BARRA = { "ideia": "var(--ideia-fg)", "em-curso": "var(--curso-bar)", "pausa": "var(--pausa-bar)", "concluido": "var(--feito-bar)" };
+const PRIO = { alta: { nome: "Alta", ordem: 0 }, media: { nome: "Média", ordem: 1 }, baixa: { nome: "Baixa", ordem: 2 } };
+
+let projetos = [];
+let vista = lerVista();
+let ordem = { campo: "estado", asc: true };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const estadoNome = id => (ESTADOS.find(e => e.id === id) || { nome: id || "—" }).nome;
+const linkSeguro = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+function lerVista() { try { return localStorage.getItem("vista") || "kanban"; } catch { return "kanban"; } }
+function gravarVista(v) { try { localStorage.setItem("vista", v); } catch {} }
+
+function dataPT(d) {
+  if (!d) return "";
+  const dt = new Date(d + "T00:00:00");
+  return isNaN(dt) ? esc(d) : dt.toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function filtrados() {
+  const q = norm($("#q").value), tag = $("#f-tag").value, prio = $("#f-prio").value;
+  return projetos.filter(p =>
+    (!tag || (p.tags || []).includes(tag)) &&
+    (!prio || p.prioridade === prio) &&
+    (!q || norm([p.nome, p.descricao, p.proximoPasso, (p.tags || []).join(" ")].join(" ")).includes(q)));
+}
+
+function barra(p, cls = "bar") {
+  if (typeof p.progresso !== "number") return "";
+  const v = Math.max(0, Math.min(100, Math.round(p.progresso)));
+  return `<div class="${cls}" title="${v}%"><i style="width:${v}%;background:${BARRA[p.estado] || "var(--faint)"}"></i></div>`;
+}
+function prioHTML(p) {
+  return p.prioridade && PRIO[p.prioridade] ? `<span class="prio" style="color:var(--${p.prioridade})">${PRIO[p.prioridade].nome}</span>` : "";
+}
+function nomeHTML(p) {
+  const u = linkSeguro(p.link);
+  return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.nome)}</a>` : esc(p.nome);
+}
+
+function cartao(p) {
+  const tags = (p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+  return `<article class="card">
+    <h3><span>${nomeHTML(p)}</span>${prioHTML(p)}</h3>
+    ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ""}
+    ${p.proximoPasso ? `<p class="next">${esc(p.proximoPasso)}</p>` : ""}
+    ${barra(p)}
+    ${(tags || p.atualizado) ? `<div class="meta">${tags}${p.atualizado ? `<span>${dataPT(p.atualizado)}</span>` : ""}</div>` : ""}
+  </article>`;
+}
+
+function porPrioridade(a, b) {
+  return (PRIO[a.prioridade]?.ordem ?? 9) - (PRIO[b.prioridade]?.ordem ?? 9) || String(b.atualizado || "").localeCompare(String(a.atualizado || ""));
+}
+
+function renderKanban(lista) {
+  return `<div class="board">${ESTADOS.map(e => {
+    const itens = lista.filter(p => p.estado === e.id).sort(porPrioridade);
+    return `<section class="col"><h2><span class="dot" style="background:${e.cor}"></span>${e.nome} · ${itens.length}</h2>
+      ${itens.map(cartao).join("") || `<div class="empty-col">Nada aqui</div>`}</section>`;
+  }).join("")}</div>`;
+}
+
+const COLUNAS = [
+  { campo: "nome", nome: "Projeto" },
+  { campo: "estado", nome: "Estado" },
+  { campo: "prioridade", nome: "Prioridade" },
+  { campo: "progresso", nome: "Progresso" },
+  { campo: "proximoPasso", nome: "Próximo passo" },
+  { campo: "tags", nome: "Tags" },
+  { campo: "atualizado", nome: "Atualizado" },
+];
+function chave(p, campo) {
+  if (campo === "estado") return ESTADOS.findIndex(e => e.id === p.estado);
+  if (campo === "prioridade") return PRIO[p.prioridade]?.ordem ?? 9;
+  if (campo === "progresso") return typeof p.progresso === "number" ? p.progresso : -1;
+  if (campo === "tags") return norm((p.tags || []).join(","));
+  return norm(p[campo]);
+}
+function renderLista(lista) {
+  const { campo, asc } = ordem;
+  const ord = [...lista].sort((a, b) => {
+    const x = chave(a, campo), y = chave(b, campo);
+    const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "pt");
+    return (asc ? r : -r) || porPrioridade(a, b);
+  });
+  const head = COLUNAS.map(c => `<th data-campo="${c.campo}">${c.nome}${c.campo === campo ? `<span class="arrow">${asc ? "▲" : "▼"}</span>` : ""}</th>`).join("");
+  const rows = ord.map(p => `<tr>
+    <td><strong>${nomeHTML(p)}</strong>${p.descricao ? `<div style="color:var(--muted);font-size:13px">${esc(p.descricao)}</div>` : ""}</td>
+    <td><span class="pill s-${esc(p.estado)}">${esc(estadoNome(p.estado))}</span></td>
+    <td>${prioHTML(p) || "—"}</td>
+    <td>${typeof p.progresso === "number" ? `${barra(p, "bar mini")}<span style="color:var(--muted);font-size:12px">${Math.round(p.progresso)}%</span>` : "—"}</td>
+    <td>${esc(p.proximoPasso) || "—"}</td>
+    <td>${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join(" ") || "—"}</td>
+    <td style="white-space:nowrap;color:var(--muted)">${dataPT(p.atualizado) || "—"}</td>
+  </tr>`).join("");
+  return `<div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+const EXEMPLO = `[
+  {
+    "nome": "Nome do projeto",
+    "estado": "em-curso",
+    "prioridade": "alta",
+    "descricao": "O que é, numa frase",
+    "proximoPasso": "O que fazer a seguir",
+    "progresso": 40,
+    "tags": ["trabalho"],
+    "link": "https://github.com/...",
+    "atualizado": "2026-12-11"
+  }
+]`;
+
+function render() {
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.view === vista));
+  const out = $("#out");
+  if (!projetos.length) {
+    out.innerHTML = `<div class="empty"><h2>Adiciona o teu primeiro projeto</h2>
+      <p>Edita o ficheiro <code>projects.json</code> no repositório com este formato:</p><pre>${esc(EXEMPLO)}</pre></div>`;
+    $("#count").textContent = "";
+    return;
+  }
+  const lista = filtrados();
+  $("#count").textContent = lista.length === projetos.length ? `${lista.length} projetos` : `${lista.length} de ${projetos.length}`;
+  out.innerHTML = vista === "lista" ? renderLista(lista) : renderKanban(lista);
+}
+
+function resumo() {
+  if (!projetos.length) { $("#resumo").textContent = "Ainda sem projetos"; return; }
+  const n = id => projetos.filter(p => p.estado === id).length;
+  $("#resumo").textContent = `${n("em-curso")} em curso · ${n("pausa")} em pausa · ${n("ideia")} ideias · ${n("concluido")} concluídos`;
+}
+
+function preencherTags() {
+  const tags = [...new Set(projetos.flatMap(p => p.tags || []))].sort((a, b) => a.localeCompare(b, "pt"));
+  $("#f-tag").innerHTML = `<option value="">Todas as tags</option>` + tags.map(t => `<option>${esc(t)}</option>`).join("");
+}
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { vista = b.dataset.view; gravarVista(vista); render(); }));
+["#q", "#f-tag", "#f-prio"].forEach(s => $(s).addEventListener("input", render));
+$("#out").addEventListener("click", e => {
+  const th = e.target.closest("th[data-campo]");
+  if (!th) return;
+  const c = th.dataset.campo;
+  ordem = { campo: c, asc: ordem.campo === c ? !ordem.asc : true };
+  render();
+});
+
+fetch("projects.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { projetos = Array.isArray(d) ? d : (d.projetos || []); preencherTags(); resumo(); render(); })
+  .catch(err => {
+    $("#resumo").textContent = "";
+    $("#out").innerHTML = `<div class="empty"><h2 class="error">Não foi possível ler projects.json</h2>
+      <p>Confirma que o ficheiro existe e que o JSON é válido (vírgulas e aspas).</p><p style="font-size:13px;color:var(--faint)">${esc(err.message)}</p></div>`;
+  });
+</script>
+</body>
+</html>
