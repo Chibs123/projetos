@@ -1,1 +1,201 @@
-[]
+[
+  {
+    "nome": "AutoClose (AutoFecho)",
+    "estado": "em-curso",
+    "prioridade": "alta",
+    "descricao": "Serviço WinForms que expira marcações, faz o fecho diário e refatura faturas em falta",
+    "proximoPasso": "Enviar o e-mail da fatura no fecho diário, depois de verificar as faturas em falta",
+    "tags": [
+      "trabalho",
+      "VGR",
+      "C#"
+    ],
+    "atualizado": "2026-12-10"
+  },
+  {
+    "nome": "Faturação Zonesoft",
+    "estado": "em-curso",
+    "prioridade": "alta",
+    "descricao": "Nova faturação do WebAppVGR pela API Zonesoft v3, com credenciais por local",
+    "proximoPasso": "Perceber porque só saem faturas de alguns locais (teste Rossio/Sede)",
+    "tags": [
+      "trabalho",
+      "VGR",
+      "API"
+    ],
+    "atualizado": "2026-12-10"
+  },
+  {
+    "nome": "AutoFatura",
+    "estado": "em-curso",
+    "prioridade": "alta",
+    "descricao": "App mensal que emite a fatura de custos por local e slot",
+    "proximoPasso": "Ligar a lógica de faturar ao endpoint faturacaocustos/Faturar",
+    "tags": [
+      "trabalho",
+      "VGR",
+      "C#"
+    ],
+    "atualizado": "2026-12-03"
+  },
+  {
+    "nome": "AutoCheckIn",
+    "estado": "em-curso",
+    "prioridade": "media",
+    "descricao": "Motor que faz o check-in automático das marcações por slot",
+    "proximoPasso": "Configuração de vários locais e slots numa tabela",
+    "tags": [
+      "trabalho",
+      "VGR",
+      "C#"
+    ],
+    "atualizado": "2026-11-25"
+  },
+  {
+    "nome": "API central por local",
+    "estado": "em-curso",
+    "prioridade": "media",
+    "descricao": "API central que reencaminha pedidos para a instância de cada local de serviço",
+    "proximoPasso": "Decidir a divisão final entre BD geral e BDs locais",
+    "tags": [
+      "trabalho",
+      "VGR",
+      "API"
+    ],
+    "atualizado": "2026-11-25"
+  },
+  {
+    "nome": "Site da igreja IEBCR II",
+    "estado": "em-curso",
+    "prioridade": "alta",
+    "descricao": "Site da igreja com agenda, horários, lives e novidades",
+    "proximoPasso": "Pôr as fotos reais e ligar o domínio próprio",
+    "tags": [
+      "igreja",
+      "web"
+    ],
+    "link": "https://chibs123.github.io/iebcr-site/",
+    "atualizado": "2026-12-10"
+  },
+  {
+    "nome": "Convite digital do casamento",
+    "estado": "em-curso",
+    "prioridade": "alta",
+    "descricao": "Convite animado com envelope e página de confirmação de presença",
+    "proximoPasso": "Enviar o save the date com o link de confirmação",
+    "tags": [
+      "casamento",
+      "web"
+    ],
+    "atualizado": "2026-12-06"
+  },
+  {
+    "nome": "Plano de mesas 3D",
+    "estado": "pausa",
+    "prioridade": "media",
+    "descricao": "Salão 3D com o plano de mesas para os convidados e para as TVs no dia",
+    "proximoPasso": "Pôr a lista final de convidados",
+    "tags": [
+      "casamento",
+      "3D"
+    ],
+    "atualizado": "2026-10-28"
+  },
+  {
+    "nome": "WorshipProjectionApp",
+    "estado": "em-curso",
+    "prioridade": "media",
+    "descricao": "App WPF de projeção para os cultos, com comando pelo telemóvel",
+    "proximoPasso": "Escolher a paleta final do redesign e fazer o instalador",
+    "tags": [
+      "igreja",
+      "C#"
+    ],
+    "link": "https://github.com/Chibs123/WorshipProject",
+    "atualizado": "2026-11-28"
+  },
+  {
+    "nome": "Vídeo de entrada do culto",
+    "estado": "em-curso",
+    "prioridade": "media",
+    "descricao": "Contagem decrescente de 3 minutos com fotos e vídeos do culto",
+    "proximoPasso": "Fazer o voo sobre a igreja no Google Earth Studio",
+    "tags": [
+      "igreja",
+      "vídeo"
+    ],
+    "atualizado": "2026-11-27"
+  },
+  {
+    "nome": "AutoZoom futsal",
+    "estado": "em-curso",
+    "prioridade": "media",
+    "descricao": "Gera o vídeo do jogo com placar, golos, repetições, intro e fecho",
+    "proximoPasso": "Pôr os elementos visuais no estilo do Balneário 3D",
+    "tags": [
+      "futebol",
+      "Python",
+      "vídeo"
+    ],
+    "atualizado": "2026-12-07"
+  },
+  {
+    "nome": "Balneário 3D",
+    "estado": "em-curso",
+    "prioridade": "baixa",
+    "descricao": "Balneário 3D com as camisolas da equipa IEBCR II",
+    "proximoPasso": "Gerar a intro automaticamente a partir do AutoZoom",
+    "tags": [
+      "futebol",
+      "3D"
+    ],
+    "atualizado": "2026-11-30"
+  },
+  {
+    "nome": "EasyWorshipParaWord",
+    "estado": "pausa",
+    "prioridade": "baixa",
+    "descricao": "Exporta músicas do EasyWorship 7 para Word e volta a importar",
+    "proximoPasso": "Testar a escrita direta nas .db para importar em massa",
+    "tags": [
+      "igreja",
+      "C#"
+    ],
+    "link": "https://github.com/Chibs123/WorshipProject",
+    "atualizado": "2026-11-08"
+  },
+  {
+    "nome": "ComboiosApp",
+    "estado": "pausa",
+    "prioridade": "baixa",
+    "descricao": "Live tracker de comboios CP e Fertagus no mapa",
+    "proximoPasso": "Pôr a Fertagus com dados reais e acabar o Planear Viagem",
+    "tags": [
+      "hobby",
+      "web"
+    ],
+    "atualizado": "2026-10-09"
+  },
+  {
+    "nome": "Avisos de picagem de ponto",
+    "estado": "ideia",
+    "prioridade": "baixa",
+    "descricao": "Lê as picagens do ZSGest e da Factorial e avisa almoço, regresso e saída",
+    "proximoPasso": "Encontrar forma de ler a Factorial sem o bloqueio do Cloudflare",
+    "tags": [
+      "pessoal"
+    ],
+    "atualizado": "2026-11-25"
+  },
+  {
+    "nome": "Painel de projetos",
+    "estado": "concluido",
+    "descricao": "Esta página",
+    "progresso": 100,
+    "tags": [
+      "web"
+    ],
+    "link": "https://chibs123.github.io/projetos/",
+    "atualizado": "2026-12-11"
+  }
+]
