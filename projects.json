@@ -3,13 +3,15 @@
     "nome": "SiteFutsal",
     "estado": "em-curso",
     "prioridade": "media",
-    "descricao": "Site de futsal",
+    "descricao": "Site oficial de futsal da ARC: resultados, classificações, estatísticas de jogadores e equipas, torneios, notícias e devocionais, separado por escalão (Seniores e Veteranos) e por época. Já está online no GitHub Pages.",
     "tags": [
       "futebol",
-      "web"
+      "web",
+      "arc"
     ],
     "link": "https://chibs123.github.io/arc-futsal/",
-    "atualizado": "2026-12-11"
+    "atualizado": "2026-12-11",
+    "proximoPasso": "Ligar o site aos dados reais do Excel da ARC."
   },
   {
     "nome": "AutoClose (AutoFecho)",
